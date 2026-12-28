@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>The Gaduns: Rolling Madness</title>
+<meta name="claude:search" content="Game sepatu roda tanpa akhir 3D untuk HP layar potret. Pemain memilih Mang Bulluk atau Faris, lalu geser kiri, kanan, atas, dan bawah untuk menghindari angkot, bus, truk, barier, dan spanduk di jalan raya Indonesia sambil dikejar soang (angsa) galak, mengumpulkan koin, naik ke atap truk, dan terbang dengan layangan. Endless runner seperti Subway Surfers atau Pepsiman, bergaya kartun cerah.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d28">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="hp">
+  <canvas id="gl"></canvas>
+  <div id="kilat"></div>
+
+  <div id="muat"><b>The Gaduns:<br>Rolling Madness</b><span id="muatT">Memanggil soang…</span></div>
+
+  <section id="menu" hidden>
+    <header><div class="bar"><span class="koin" id="mKoin">0</span><button class="ikon" id="mPapan" aria-label="Papan skor" title="Papan skor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h10v6a5 5 0 0 1-10 0z" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7 5.500H3.800c0 3.300 1.300 5 3.700 5.300M17 5.500h3.200c0 3.300-1.300 5-3.700 5.300M12 14.500v4M8 20h8"/></svg></button><button class="ikon" id="mMusik" aria-label="Musik" title="Musik" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 17.500V6l10.500-2.200v11.700"/><ellipse cx="6.500" cy="17.600" rx="3" ry="2.500" fill="currentColor"/><ellipse cx="17" cy="15.600" rx="3" ry="2.500" fill="currentColor"/><path class="mati" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3.500 3.500l17 17"/></svg></button><button class="ikon" id="mSuara" aria-label="Suara" title="Suara" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5v5h3.6l5 4.2V5.300l-5 4.200z" fill="currentColor"/><g class="hidup" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15.600 9.200a4 4 0 0 1 0 5.600M18.300 6.500a7.800 7.800 0 0 1 0 11"/></g><path class="mati" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div><h1 aria-label="The Gaduns: Rolling Madness"><span class="the">The</span><span>Gaduns</span><span class="roll">R<i>o</i>lling Madness</span></h1></header>
+    <div class="bawah">
+      <button id="main" class="besar">Meluncur!</button>
+      <div class="misi" id="mMisi"></div>
+      <p id="mBest"></p>
+    </div>
+  </section>
+
+  <section id="pilih" hidden>
+    <header id="pJudul"><button class="kecil" id="pBalik" aria-label="Kembali ke menu">‹</button><h2>Pilih jagoan</h2></header>
+    <div id="pPapan">
+      <b id="pNama" role="status"></b>
+      <div id="pKet"></div>
+      <div id="pKotak" role="radiogroup" aria-label="Pilih jagoan"></div>
+      <button class="besar" id="pOke">Siap tempur!</button>
+    </div>
+  </section>
+
+  <section id="pStage" hidden>
+    <header><button class="kecil" id="sBalik" aria-label="Kembali ke pilih jagoan">‹</button><h2>Pilih stage</h2></header>
+    <div id="sKartu" role="radiogroup" aria-label="Pilih stage"></div>
+  </section>
+
+  <section id="hud" hidden>
+    <button id="jeda" aria-label="Jeda"><i></i><i></i></button>
+    <div id="skor"><b id="sN">0</b><span id="sX">×1</span><span class="koin" id="sK">0</span></div>
+    <div id="daya"></div>
+    <button id="skill" aria-disabled="true"><span class="cincin"><img alt="" draggable="false"></span><b></b></button>
+    <div id="aksiku">
+      <button id="trik" class="siap" aria-label="Trik di udara"><span class="cincin"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M50 22A21 21 0 1 0 53 36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M55 9v17H38z" fill="currentColor"/><text x="32" y="39" text-anchor="middle" font-size="17" fill="currentColor">360</text></svg></span><b>TRIK<kbd>J</kbd></b></button>
+      <button id="grind" aria-label="Grind di atas mobil"><span class="cincin"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 12h13l2 13 11 4q4 2 4 8H18z" fill="currentColor"/><g fill="currentColor"><circle cx="22" cy="43" r="4.5"/><circle cx="34" cy="43" r="4.5"/><circle cx="46" cy="43" r="4.5"/></g><path d="M6 53h52" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></span><b>GRIND<kbd>K</kbd></b></button>
+      <button id="slide" class="siap" aria-label="Slide di jalan datar"><span class="cincin"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 8h13l2 13 11 4q4 2 4 8H22z" fill="currentColor"/><g fill="currentColor"><circle cx="26" cy="39" r="4.5"/><circle cx="38" cy="39" r="4.5"/><circle cx="50" cy="39" r="4.5"/></g><path d="M8 22h8M5 32h11M8 42h8M14 54h36" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><b>SLIDE<kbd>L</kbd></b></button>
+    </div>
+    <div id="gJarak" aria-hidden="true"></div>
+    <div id="pesan" role="status"></div>
+    <div id="ajar" hidden><i></i><span></span></div>
+  </section>
+
+  <div id="aksi" hidden><div class="pita"><img alt=""></div><b></b></div>
+
+  <section id="pJeda" class="panel" hidden><div><h2>Istirahat dulu</h2><div class="misi" id="jMisi"></div><button class="besar" id="jLanjut">Lanjut lari</button><div class="ikonik"><button class="ikon" id="jMenu" aria-label="Kembali ke menu" title="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.800 11.800L12 3.800l9.200 8"/><path fill="currentColor" d="M5.500 11.600L12 6l6.500 5.600V19a1.800 1.800 0 0 1-1.800 1.800h-2.500v-5.300H9.800v5.300H7.300A1.800 1.800 0 0 1 5.500 19z"/></svg></button><button class="ikon" id="jMusik" aria-label="Musik" title="Musik" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 17.500V6l10.500-2.200v11.700"/><ellipse cx="6.500" cy="17.600" rx="3" ry="2.500" fill="currentColor"/><ellipse cx="17" cy="15.600" rx="3" ry="2.500" fill="currentColor"/><path class="mati" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3.500 3.500l17 17"/></svg></button><button class="ikon" id="jSuara" aria-label="Suara" title="Suara" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5v5h3.6l5 4.2V5.300l-5 4.200z" fill="currentColor"/><g class="hidup" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15.600 9.200a4 4 0 0 1 0 5.600M18.300 6.500a7.800 7.800 0 0 1 0 11"/></g><path class="mati" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div></div></section>
+
+  <section id="pKalah" class="panel" hidden><div><h2 id="kT"></h2><p id="kS"></p><b id="kN"></b><p id="kB"></p><form id="kKirim" hidden><label for="kNama">Nama untuk papan skor, terlihat semua pemain</label><div><input id="kNama" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="send" placeholder="Namamu"><button class="kecil">Kirim</button></div></form><p id="kPapan" role="status" hidden></p><dl><div><dt>Jarak</dt><dd id="kJ"></dd></div><div><dt>Koin</dt><dd id="kK"></dd></div><div><dt>Nyaris</dt><dd id="kY"></dd></div></dl><div class="misi" id="kMisi"></div><button class="besar" id="kLagi">Lari lagi</button><button class="kecil lebar" id="kHidup"></button><button class="kecil lebar" id="kLihat">Papan skor</button><div class="dua"><button class="kecil lebar" id="kStage">Ganti stage</button><button class="kecil lebar" id="kMenu">Ganti jagoan</button></div></div></section>
+
+  <section id="pSkor" class="panel" hidden><div><h2>Papan skor</h2><p id="lKet" role="status"></p><ol id="lDaftar" tabindex="0" aria-label="Lima puluh pemain teratas"></ol><button class="besar" id="lTutup">Kembali</button></div></section>
+</main>
+<script src="js/three.min.js"></script>
+<script src="js/anak.js"></script>
+<script src="js/model.js"></script>
+<script src="js/pemain.js"></script>
+<script src="js/suara.js"></script>
+<script src="js/konfigurasi.js"></script>
+<script src="js/papan.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
