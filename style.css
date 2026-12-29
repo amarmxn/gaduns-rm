@@ -93,7 +93,7 @@ h1 i{display:inline-block;width:.62em;height:.62em;margin:0 .05em;vertical-align
 
 #kKirim label{display:block;font-size:14px;line-height:1.2;margin-bottom:5px}#kKirim>div{display:flex;gap:8px}#kNama{flex:1;min-width:0;min-height:46px;font:700 18px "Baloo 2",system-ui,sans-serif;color:var(--ink);background:#fffaf0;border:3px solid var(--ink);border-radius:14px;padding:0 12px;user-select:text;-webkit-user-select:text}#kNama:focus-visible{outline:4px solid var(--kuning)}#kKirim .kecil{background:var(--kuning)}
 #kPapan{background:var(--kuning);border-radius:12px;padding:6px 10px;line-height:1.2}
-#lDaftar{list-style:none;margin:0;padding:0;display:grid;gap:5px;max-height:56vh;max-height:56dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;align-content:start}
+#lDaftar{list-style:none;margin:0;padding:0;display:grid;gap:5px;height:52vh;height:52dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;align-content:start}
 #lDaftar li{display:grid;grid-template-columns:34px 40px minmax(0,1fr) auto;align-items:center;gap:8px;background:#f3dfa6;border-radius:12px;padding:5px 12px 5px 6px;text-align:left}#lDaftar b{font:400 19px/1 "Lilita One",Impact,sans-serif;text-align:center}#lDaftar img{width:40px;height:34px;object-fit:cover;border-radius:8px}#lDaftar span{line-height:1.1;overflow-wrap:anywhere}#lDaftar small{display:block;font-size:13px;font-weight:600}#lDaftar strong{font:400 20px/1 "Lilita One",Impact,sans-serif;font-variant-numeric:tabular-nums}
 #lDaftar [data-juara]{background:var(--kuning)}#lDaftar .aku{background:var(--hijau);color:var(--krem)}
 @media(pointer:fine){#skill{width:auto;right:10px}}
@@ -111,3 +111,6 @@ h1 i{display:inline-block;width:.62em;height:.62em;margin:0 .05em;vertical-align
 #anime small{position:absolute;right:14px;bottom:calc(12px + var(--ab));font-size:12px;font-weight:600;opacity:.7;text-shadow:0 1px 3px #000}
 
 #pKalah button{display:flex;align-items:center;justify-content:center;gap:8px}#pKalah button svg{flex:none;width:21px;height:21px}#pKalah .besar{gap:12px}#pKalah .besar svg{width:32px;height:32px}#pKalah .dua button{padding-inline:6px;white-space:nowrap}#pKalah button[hidden]{display:none}
+#lTab{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#f3dfa6;border-radius:14px;padding:4px}#lTab button{min-height:44px;padding:0 2px;border-radius:11px;background:none;color:var(--ink);font:400 clamp(14px,4.3vw,17px)/1 "Lilita One",Impact,sans-serif}#lTab [aria-selected=true]{background:var(--hijau);color:var(--krem)}#pSkor>div{position:relative}#lKet{margin:0}
+#lKet:not([hidden])+#lDaftar{height:calc(52vh - 60px);height:calc(52dvh - 60px)}
+@media (max-width:350px){#lDaftar li{grid-template-columns:22px 32px minmax(0,1fr) auto;gap:6px;padding-left:8px;padding-right:8px}#lDaftar img{width:32px}#lDaftar li>:last-child{font-size:16px}#lTab{gap:2px}}

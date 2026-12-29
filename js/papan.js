@@ -1,4 +1,4 @@
-/* Papan skor online: mencatat awal lari, mengirim skor, mengambil 50 teratas. */
+/* Papan skor online: mencatat awal lari, mengirim skor, mengambil 50 teratas per stage atau global. */
 'use strict';
 const Papan = {
   KEY: 'gaduns-pemain-1', nama: '', kunci: '', sesi: null,
@@ -11,6 +11,6 @@ const Papan = {
   },
   mulai() { this.sesi = this.aktif ? this.panggil('gaduns_mulai', { p_kunci: this.kunci }).catch(() => null) : null; },
   rapikan: n => n.replace(/[^A-Za-z0-9 ._-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14).trim(),
-  async kirim(h) { const s = await this.sesi; if (!s) throw new Error('sesi'); const r = await this.panggil('gaduns_kirim', { p_kunci: this.kunci, p_sesi: s, p_nama: this.nama, p_jagoan: h.jagoan, p_skor: h.skor, p_jarak: h.jarak, p_koin: h.koin, p_kali: h.kali }); return r[0]; },
-  ambil() { return this.panggil('gaduns_papan', { p_kunci: this.kunci }); },
+  async kirim(h) { const s = await this.sesi; if (!s) throw new Error('sesi'); const r = await this.panggil('gaduns_kirim_stage', { p_stage: h.stage, p_kunci: this.kunci, p_sesi: s, p_nama: this.nama, p_jagoan: h.jagoan, p_skor: h.skor, p_jarak: h.jarak, p_koin: h.koin, p_kali: h.kali }); return r[0]; },
+  ambil(stage) { return stage === 'global' ? this.panggil('gaduns_papan', { p_kunci: this.kunci }) : this.panggil('gaduns_papan_stage', { p_kunci: this.kunci, p_stage: stage }); }, // global = skor terbaik dari stage mana pun
 };
