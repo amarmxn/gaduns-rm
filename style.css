@@ -9,7 +9,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 section{position:absolute;inset:0;padding:calc(14px + var(--at)) 16px calc(16px + var(--ab))}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid #fff;outline-offset:2px}
-h1,h2,.besar,#skor b,#kN,#pesan,#muat b{font-family:"Lilita One",Impact,sans-serif;font-weight:400}
+h1,h2,.besar,#skor b,#kN,#pesan,#sapa b{font-family:"Lilita One",Impact,sans-serif;font-weight:400}
 .besar{display:block;width:100%;min-height:66px;border-radius:20px;background:var(--kuning);font-size:34px;line-height:1;border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink)}
 .besar:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
 .kecil{min-height:44px;padding:4px 14px;border-radius:14px;background:var(--krem);border:3px solid var(--ink)}
@@ -17,7 +17,17 @@ h1,h2,.besar,#skor b,#kN,#pesan,#muat b{font-family:"Lilita One",Impact,sans-ser
 .koin{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 8px;border-radius:18px;background:var(--ink);color:#fff;font-size:18px;font-variant-numeric:tabular-nums}
 .koin::before{content:"";width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#ffb01f 0 38%,#ffe27a 42%);border:2px solid #b96a00}
 #kilat{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#muat{position:absolute;inset:0;z-index:9;display:grid;align-content:center;justify-items:center;gap:8px;background:var(--kuning)}#muat b{font-size:46px;line-height:1;text-align:center;color:var(--hijau)}
+/* layar pembuka: sapaan komunitas selama memuat, lalu logo meluncur masuk */
+#muat{container-type:size;position:absolute;inset:0;z-index:9;display:grid;place-items:center;overflow:hidden;background:#1a3e31;color:#f7ead2;transition:opacity .45s}#muat>*{grid-area:1/1}#muat.pergi{opacity:0;pointer-events:none}
+#sapa{margin:0;padding:0 26px;text-align:center;transition:opacity .3s,transform .3s}#sapa>*{display:block;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.3,1)}#sapa span{font-size:clamp(19px,6cqw,27px);font-weight:700;line-height:1.3}#sapa b{margin-top:16px;font-size:clamp(25px,8.2cqw,38px);line-height:1.1;color:#daa32e;transition-delay:.55s}
+.sapa #sapa>*{opacity:1;transform:none}.logo #sapa{opacity:0;transform:translateY(-18px)}
+#muatT{align-self:end;margin-bottom:calc(30px + var(--ab));padding:0 24px;text-align:center;font-size:14px;font-weight:600;opacity:.62;transition:opacity .3s}.logo #muatT{opacity:0}
+#lambang{width:min(80%,430px);max-height:70%;overflow:visible;visibility:hidden;fill:#f7ead2}#lgRoda{fill:#daa32e}#lgGaris{fill:none;stroke:#daa32e;stroke-width:13;stroke-linecap:round}#lambang g,#lambang path{transform-box:fill-box;transform-origin:50% 100%}
+.logo #lambang{visibility:visible}.logo #lgOrang{animation:lgMasuk .95s .22s cubic-bezier(.16,.84,.3,1) both}.logo #lgGaris{transform-origin:100% 50%;animation:lgGaris .95s .22s ease-out both}.logo #lgNama path{animation:lgHuruf .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(.82s + var(--i)*.055s)}
+@keyframes lgMasuk{from{transform:translateX(-135%) rotate(-9deg)}62%{transform:translateX(5%) rotate(4deg)}to{transform:none}}
+@keyframes lgGaris{from{transform:translateX(-90%) scaleX(2.4);opacity:1}55%{opacity:1}to{transform:none;opacity:0}}
+@keyframes lgHuruf{from{opacity:0;transform:translateY(60%) scale(.4)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.logo #lgOrang,.logo #lgNama path{animation:lgMuncul .5s both}.logo #lgGaris{animation:none;opacity:0}}@keyframes lgMuncul{from{opacity:0}}
 
 #menu{display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}#menu button{pointer-events:auto}
 #menu header{display:grid;gap:12px}.bar{display:flex;align-items:center;gap:8px}.bar .koin{margin-right:auto}

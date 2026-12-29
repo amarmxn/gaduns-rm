@@ -597,9 +597,11 @@ function kontrol() {
   document.addEventListener('visibilitychange', () => { if (document.hidden) { jeda(true); if (Suara.ctx) Suara.ctx.suspend().catch(() => {}); } else if (Suara.ctx) Suara.ctx.resume().catch(() => {}); });
 }
 async function buka() {
+  const M = $('muat'), kelas = k => M.classList.add(k); let lewat = () => {}; const tunggu = ms => new Promise(r => { lewat = r; setTimeout(r, ms); }), tahan = e => { e.preventDefault(); e.stopImmediatePropagation(); lewat(); }; addEventListener('keydown', tahan, true); M.addEventListener('pointerdown', () => lewat()); // ketuk atau tombol apa saja = lanjut
   try { await Promise.race([Promise.all([document.fonts.load('40px "Lilita One"'), document.fonts.load('700 16px "Baloo 2"')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) { /* pakai huruf cadangan */ }
+  kelas('sapa'); const awal = performance.now(); await new Promise(r => setTimeout(r, 1250)); // sapaan tampil utuh dulu, baru kerja berat
   try { Atlas.init(); $('muatT').textContent = 'Membangun jalan raya dan skatepark…'; await new Promise(r => setTimeout(r, 30)); Dunia.init(); for (const k in Jenis) Jenis[k].v.forEach((_, i) => geoOf(k, i)); panggung(); } catch (e) { console.error(e); $('muatT').textContent = 'Perangkat ini tidak bisa menampilkan 3D. Coba peramban lain.'; return; }
-  Papan.init(); $('mPapan').hidden = !Papan.aktif; kontrol(); saklar(); keMenu(); $('muat').remove(); requestAnimationFrame(bingkai);
+  Papan.init(); $('mPapan').hidden = !Papan.aktif; kontrol(); saklar(); keMenu(); lukis(.016); await tunggu(Math.max(0, 2900 - performance.now() + awal)); kelas('logo'); await tunggu(3100); removeEventListener('keydown', tahan, true); kelas('pergi'); requestAnimationFrame(bingkai); setTimeout(() => M.remove(), 480);
   window.Uji = { Anak, geoOf, scene, cam, mat, R: () => R, Stride, kePilih, keStage, pilihStage, puncak, get gen() { return gen; }, set gen(x) { gen = x; }, Slide, SLIDE, Grind, GRIND, Trik, TRIK, pakaiSkill, pakai: id => { Simpan.tokoh = id; pel.pakai(tokoh()); }, set power(x) { power = x; }, get power() { return power; }, P, DY, Simpan, get s() { return { mode, d, v, skor, kn, nyaris, sebab, tipe: kalah.o && kalah.o.type, soangT, info: R.info.render }; }, set d(x) { d = x; }, objs: () => objs, relO, maju, lukis, mulai, geser, lompat, guling, siap, ambil, bersih: () => { bersih(); gen = d + 30; }, taruh, Pola, bekukan() { bingkai = () => {}; }, koins: () => koins, laju, mode: m => mode = m };
 }
 buka();
