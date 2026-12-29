@@ -1,10 +1,11 @@
-/* Semua suara disintesis langsung; tidak ada berkas audio. Musik: irama koplo buatan sendiri. */
+/* Efek suara disintesis langsung; lagu diputar dari berkas buatan sendiri di folder suara/. */
 'use strict';
 const Suara = {
   on: true, musik: true, ctx: null,
-  mulai() { if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
-    try { const c = this.ctx = new A(), o = this.out = c.createGain(), k = c.createDynamicsCompressor(); o.gain.value = this.on ? .8 : 0; o.connect(k).connect(c.destination); this.mg = c.createGain(); this.mg.gain.value = .4; this.mg.connect(o); const n = this.noise = c.createBuffer(1, c.sampleRate, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } catch (e) { this.ctx = null; } },
-  set(v) { this.on = v; if (this.ctx) this.out.gain.setTargetAtTime(v ? .8 : 0, this.ctx.currentTime, .03); },
+  mulai() { if (this.ctx) { if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {}); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    try { const c = this.ctx = new A(), o = this.out = c.createGain(), k = c.createDynamicsCompressor(); o.gain.value = this.on ? .8 : 0; o.connect(k).connect(c.destination); this.mg = c.createGain(); this.mg.gain.value = .4; this.mg.connect(o); const n = this.noise = c.createBuffer(1, c.sampleRate, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } catch (e) { this.ctx = null; } if (this.ctx && this.mau && this.musik) { this.muat(this.mau); this.nyala(); } },
+  tunda: true, buka() { this.tunda = false; this.mulai(); this.nyala(); }, // lagu ditahan selama adegan pembuka
+  set(v) { this.on = v; if (this.kini && this.kini.e) this.kini.e.volume = v ? Math.min(1, this.LAGU[this.kini.n][1] * .32) : 0; if (this.ctx) this.out.gain.setTargetAtTime(v ? .8 : 0, this.ctx.currentTime, .03); },
   tone(f, d, o = {}) { const c = this.ctx; if (!c) return; const t = o.t || c.currentTime, s = c.createOscillator(), g = c.createGain(); s.type = o.w || 'sine'; s.frequency.setValueAtTime(f, t); if (o.to) s.frequency.exponentialRampToValueAtTime(o.to, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(o.v || .2, t + (o.a || .004)); g.gain.exponentialRampToValueAtTime(.0005, t + d); let n = s; if (o.lp) { const q = c.createBiquadFilter(); q.type = o.ft || 'lowpass'; q.frequency.value = o.lp; q.Q.value = o.q || 1; s.connect(q); n = q; } n.connect(g).connect(o.out || this.out); s.start(t); s.stop(t + d + .02); },
   hiss(d, f, v, o = {}) { const c = this.ctx; if (!c) return; const t = o.t || c.currentTime, s = c.createBufferSource(), q = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; q.type = o.ft || 'bandpass'; q.frequency.setValueAtTime(f, t); if (o.to) q.frequency.exponentialRampToValueAtTime(o.to, t + d); q.Q.value = o.q || 1; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0005, t + d); s.connect(q).connect(g).connect(o.out || this.out); s.start(t, Math.random() * .4); s.stop(t + d + .02); },
   koin(n) { const f = 880 * Math.pow(2, [0, 2, 4, 7, 9, 12][Math.min(5, n)] / 12); this.tone(f, .09, { w: 'square', v: .05 }); this.tone(f * 1.5, .2, { w: 'triangle', v: .12, t: this.ctx && this.ctx.currentTime + .05 }); },
@@ -59,18 +60,16 @@ salip() { this.hiss(.2, 900, .38, { to: 4800, q: 1.2 }); this.hiss(.1, 4600, .2,
       if (j % 4 === 2) for (const f of this.AKOR[q[j >> 2]]) this.tiup(f, t0 + j * S, S * .8, V * .34); if (j % 4 === 0) this.tiup(this.AKOR[q[j >> 2]][0] / (q[j >> 2] === 'm' ? 1.19 : 1), t0 + j * S, S * .7, V * .3); }
     if (besar) { const g = this.mg.gain; g.cancelScheduledValues(t0); g.setTargetAtTime(.07, t0, .04); g.setTargetAtTime(.4, t0 + p.length * S, .25); } },
   odong() { const c = this.ctx; if (!c) return; const m = 'c.e.g.e.a.g.e...d.f.a.f.g.e.c...', N = { c: 1047, d: 1175, e: 1319, f: 1397, g: 1568, a: 1760 }; for (let i = 0; i < m.length; i++) if (N[m[i]]) { const t = c.currentTime + i * .085; this.tone(N[m[i]], .2, { t, w: 'triangle', v: .09 }); this.tone(N[m[i]] * 2, .09, { t, w: 'square', v: .014 }); } }, // lagu mainan karangan sendiri
-  // musik 16 langkah per birama
-  putar() { if (!this.ctx || this.tm) return; this.st = 0; this.nx = this.ctx.currentTime + .08; this.tm = setInterval(() => this.jadwal(), 60); },
-  henti() { clearInterval(this.tm); this.tm = 0; },
-  jadwal() {
-    const c = this.ctx; if (!c || c.state !== 'running') return; if (this.nx < c.currentTime - .3) this.nx = c.currentTime + .05; const D = 60 / 142 / 4, o = this.mg;
-    const N = s => 110 * Math.pow(2, s / 12), BAS = [0, 0, -2, -2, -4, -4, -5, -5], MEL = ['c...c.e.g..e....', 'd.c.a...c.......', 'b...b.d.g..d....', 'c.b.g...a.......', 'a...a.c.f..e....', 'd.c.a...c.d.....', 'e.e.f.e.d.c.b...', 'h...h.b.e...e.d.'], S = { a: 24, b: 26, c: 27, d: 29, e: 31, f: 32, g: 34, h: 23 };
-    while (this.nx < c.currentTime + .2) {
-      const i = this.st % 16, bar = (this.st >> 4) % 8, t = this.nx, ro = BAS[bar]; if (this.musik) {
-        if (i === 0 || i === 8) this.tone(120, .16, { t, to: 46, v: .55, out: o }); if ('..x...x...x..xx.'[i] === 'x') this.tone(230, .11, { t, to: 170, v: .28, out: o, w: 'triangle' }); if ('x..x..x.x..x.x.x'[i] === 'x') this.hiss(.05, 2300, .16, { t, out: o, q: 2 }); if (i % 4 === 2) this.hiss(.07, 8000, .13, { t, out: o, ft: 'highpass' }); if (i === 4 || i === 12) this.hiss(.12, 1700, .3, { t, out: o });
-        if ('x..x..x...x.x...'[i] === 'x') this.tone(N(ro - 12 + (i === 10 ? 7 : 0)) * 2, .17, { t, w: 'sawtooth', lp: 520, v: .3, out: o }); if (i % 4 === 2) for (const k of [0, bar > 5 ? 4 : bar % 8 < 2 ? 3 : 4, 7]) this.tone(N(ro + 12 + k), .08, { t, w: 'square', lp: 1700, v: .05, out: o });
-        const m = MEL[bar][i]; if (m !== '.' && (this.st >> 7) % 3 !== 2) { this.tone(N(S[m]), .24, { t, w: 'triangle', v: .19, out: o, a: .015 }); this.tone(N(S[m]) * 2, .16, { t, w: 'sine', v: .05, out: o }); }
-      } this.st++; this.nx += D * (i % 2 ? .94 : 1.06);
-    }
-  },
+  /* musik: tiap tempat punya lagu sendiri (dibuat alat/musik-lagu.py). Isi berkas = 0,1 dtk ekor + lagu + awal lagu lagi, jadi ulangannya mulus; angka = panjang lagu dalam detik, lalu kerasnya. */
+  LAGU: { judul: [1282909 / 44100, 1.9], pilih: [1176000 / 44100, 1.5], summa: [2352000 / 44100, 1.25], papuri: [2257920 / 44100, 1.1], tsm: [2082098 / 44100, 1.3] }, berkas: {}, posisi: {},
+  // putar lagu suatu tempat; lagu yang sama tidak diulang dari awal, lanjut = teruskan dari tempat berhentinya
+  putar(n, lanjut) { this.mau = n; if (!lanjut) this.posisi[n] = 0; if (!this.ctx || !this.musik) return; if (this.kini && this.kini.n === n && lanjut !== false) return; this.lepas(.25); this.muat(n); this.nyala(); },
+  muat(n) { const c = this.ctx, B = this.berkas; if (!c || B[n]) return; const q = B[n] = { t: 0 }; fetch('suara/' + n + '.mp3').then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(a => new Promise((y, x) => { const p = c.decodeAudioData(a, y, x); if (p && p.catch) p.catch(x); })).then(b => { q.b = b; this.nyala(); }).catch(() => { const e = q.e = new Audio('suara/' + n + '.mp3'); e.loop = true; this.nyala(); }); }, // cadangan: pemutar biasa
+  nyala() { const c = this.ctx, n = this.mau, q = n && this.berkas[n]; if (!c || !q || !this.musik || this.kini || this.tunda) return; const [L, v] = this.LAGU[n], p = this.posisi[n] || 0; if (q.e) { q.e.volume = this.on ? Math.min(1, v * .32) : 0; if (p) q.e.currentTime = p + .1; q.e.play().catch(() => {}); this.kini = { n, e: q.e }; return; } if (!q.b) return;
+    const s = c.createBufferSource(), g = c.createGain(), t = c.currentTime + .03; s.buffer = q.b; s.loop = true; s.loopStart = .1; s.loopEnd = .1 + L; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + (p ? .25 : .02)); s.connect(g).connect(this.mg); s.start(t, .1 + p); this.kini = { n, s, g, t, p, L };
+    for (const k in this.berkas) if (k !== n && k !== 'judul' && this.berkas[k].b) delete this.berkas[k]; }, // lagu lain dibuang dari ingatan, berkasnya tetap di simpanan peramban
+  lepas(d = .12) { const k = this.kini; if (!k) return; this.kini = null; if (k.e) { this.posisi[k.n] = Math.max(0, k.e.currentTime - .1); k.e.pause(); return; } const t = this.ctx.currentTime; this.posisi[k.n] = (k.p + Math.max(0, t - k.t)) % k.L; k.g.gain.cancelScheduledValues(t); k.g.gain.setTargetAtTime(0, t, d / 3); k.s.stop(t + d * 2); },
+  henti(d) { this.mau = null; this.lepas(d); },
+  setMusik(v) { this.musik = v; if (!v) this.lepas(); else if (this.mau && this.ctx) { this.muat(this.mau); this.nyala(); } },
+  tidur(v) { const c = this.ctx; if (!c) return; if (v) { if (this.kini && this.kini.e) this.kini.e.pause(); c.suspend().catch(() => {}); } else { c.resume().catch(() => {}); if (this.kini && this.kini.e) this.kini.e.play().catch(() => {}); } },
 };
