@@ -136,6 +136,14 @@ class Kit {
   cyl(x, y, z, r1, r2, h, col, o = {}) { return this.add(new THREE.CylinderGeometry(r1, r2, h, o.n || 10), col, Object.assign({ x, y, z }, o)); }
   ball(x, y, z, r, col, o = {}) { return this.add(new THREE.SphereGeometry(r, o.n || 12, o.m || 8), col, Object.assign({ x, y, z }, o)); }
   dec(tile, x, y, z, w, h, o) { return this.add(new THREE.PlaneGeometry(w, h), '#fff', Object.assign({ x, y, z, tile }, o)); }
+  // tangan kartun: pergelangan di y, jari ke bawah, telapak menghadap badan, jempol ke depan. s = sisi (-1 kiri), bentuk: santai, kepal, mekar
+  tangan(y, s, q, col, bentuk) {
+    const r = .0195 * q, C = (x, Y, z, l, e, rx, rz) => { const a = Math.sin(rz), b = -Math.cos(rz) * Math.cos(rx), c = -Math.cos(rz) * Math.sin(rx); this.add(new THREE.CapsuleGeometry(e, l, 3, 7), col, { x: x + a * l / 2, y: Y + b * l / 2, z: z + c * l / 2, rx, rz }); return [x + a * l, Y + b * l, z + c * l]; };
+    this.ball(0, y - .012 * q, 0, .043 * q, col, { n: 10, m: 7 }); this.ball(0, y - .062 * q, 0, .062 * q, col, { sx: .56, sy: 1.08, sz: 1.02, n: 12, m: 8 });
+    const [g1, g2, buka] = { santai: [.2, .62, .05], kepal: [1.45, 3.05, 0], mekar: [-.06, .1, .2] }[bentuk];
+    [.052, .06, .056, .044].forEach((l, i) => { const e = (1.5 - i), p = C(0, y - (.108 - (i === 3 ? .012 : i === 0 ? .004 : 0)) * q, -e * .031 * q, l * q, r * (i === 3 ? .88 : 1), e * buka, -s * (g1 + i * .04)); C(...p, l * .82 * q, r * .93 * (i === 3 ? .88 : 1), e * buka, -s * (g2 + i * .05)); });
+    const [t1, t2, t3] = { santai: [.75, .3, .35], kepal: [.55, .75, 1.45], mekar: [1.15, .15, .75] }[bentuk], p = C(-s * .008 * q, y - .036 * q, -.036 * q, .055 * q, r * 1.18, t1, -s * t2); C(...p, .04 * q, r * 1.06, bentuk === 'kepal' ? -.1 : t3, -s * (bentuk === 'kepal' ? t3 : t2 + .1)); return this;
+  }
   strip(x0, x1, y, col, z0 = 0, z1 = CH, n = 10, o) { const G = new THREE.PlaneGeometry(x1 - x0, z1 - z0, 1, n); G.rotateX(-Math.PI / 2); return this.add(G, col, Object.assign({ x: (x0 + x1) / 2, y, z: -(z0 + z1) / 2 }, o)); }
   wheels(us, r, w, t = .22) { for (const u of us) for (const s of [-1, 1]) { const x = s * (w / 2 - t / 2 + .02); this.cyl(x, r, -u, r, r, t, '#1d1f26', { rz: Math.PI / 2, n: 14 }); this.cyl(x + s * .02, r, -u, r * .5, r * .5, t, '#c8ccd4', { rz: Math.PI / 2, n: 10 }); } return this; }
   build() { const g = new THREE.BufferGeometry(), f = (n, a, k) => g.setAttribute(n, new THREE.Float32BufferAttribute(a, k)); f('position', this.p, 3); f('normal', this.n, 3); f('color', this.c, 3); f('uv', this.u, 2); f('glow', this.g, 1); g.computeBoundingSphere(); return g; }
