@@ -549,7 +549,7 @@ const Maung = { // milik JP: maung raksasa di adegan pembuka, lalu pusaran cakar
   adegan(p, ledak) { // muncul dari belakang JP, mengaum, lalu JP mulai berputar satu kaki
     const o = this.m, g = o.g, u = clamp((p - .06) * 3.2, 0, 1), e = 1 - (1 - u) ** 3; g.visible = p > .05; g.rotation.set(0, -.12, 0); g.scale.setScalar(1.5 + ledak * .12); g.position.set(P.x + .15, P.y - 2.6 * (1 - e) + .55, 2.7); this.diamPose(o, T, ledak * (.75 + Math.sin(T * 38) * .06)); this.angin(P.x, P.y, clamp((p - .42) / .58, 0, 1) ** 1.5 * 20, ledak * .8); },
 };
-const Ayam = { // milik El Auditore: paha ayam di tangan, semburan api pedas, rintangan digoreng jadi paha ayam bercap temuan
+const Ayam = { // milik Usan Auditore: paha ayam di tangan, semburan api pedas, rintangan digoreng jadi paha ayam bercap temuan
   jangkau: 0, bunyi: 0, N: 64,
   lembar(k) { k.box(0, 0, .012, .4, .52, .024, '#7a4a24'); k.dec('ceklis', 0, -.015, -.004, .35, .45, { ry: Math.PI }); k.box(0, .245, -.008, .15, .05, .035, '#c9ced6'); },
   init() {
