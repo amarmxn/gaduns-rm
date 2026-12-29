@@ -8,7 +8,7 @@ const CH = 40;    // panjang satu potong pemandangan
 
 /* ---------- atlas ---------- */
 const Atlas = {
-  size: 2620, tiles: {}, cx: 0, cy: 0, rowH: 0,
+  size: 2860, tiles: {}, cx: 0, cy: 0, rowH: 0,
   init() {
     const c = this.c = document.createElement('canvas'); c.width = 1024; c.height = this.size;
     const g = this.g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 1024, this.size);
