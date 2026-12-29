@@ -161,6 +161,28 @@ class Pelari {
   }
 }
 
+class SkaterJahat { // pengejar di Papuri: skateboarder yang menganggap anak inline skate pengganggu
+  constructor(M) {
+    const J = '#1d2029', CL = '#6b2230', KL = '#d9a377', TP = '#d8242c', g = this.g = new THREE.Group(), b = this.b = new THREE.Group(); g.add(b);
+    const C = Object.assign(Anak.baru('kupluk', 'santai', 'hoodie'), { sisi: 1, satu: 1, sekaki: 1, plester: false, pelindung: false, kacamata: false, baju: J, baju2: '#8f1219', celana: CL, bawahan: 'gombrong', kulit: KL, topi: TP, sepatu: '#17181c', lebar: 1.08, gambar: 'dilarang', punggung: 'dilarang', warnaRambut: '#17120f', papan: '#ff5a1f', roda: '#f4f1e6' });
+    const P = { pinggul: [0, .86, .06], rebah: .34, kaki: [[[-.1, .57, -.24], [-.03, .275, -.06]], [[.1, .57, 0], [.1, .275, 0]]], tangan: [[[-.42, 1.02, -.06], [-.62, .92, -.34]], [[.4, 1.1, 0], [.4, .9, 0]]] };
+    const pp = this.papan = new THREE.Group(); b.add(pp); pp.add(bagian(M, k => { const q = new Kit(); Anak.papan(q, C); Anak.tempel(k, q, { ry: Math.PI / 2, s: 1.05, sx: 1.12 }); }));
+    let n; const bd = this.badan = new THREE.Group(); b.add(bd); bd.add(bagian(M, k => { n = Anak.badan(k, C, P); for (let i = 0; i < 7; i++) k.ball(-.24 - Math.sin(i / 6 * Math.PI) * .05, .84 - Math.sin(i / 6 * Math.PI) * .16, -.06 + i * .045, .022, '#dfe4ea', { n: 6, m: 5 }); })); // rantai dompet
+    this.kepala = new THREE.Group(); this.kepala.position.set(n[0], n[1] + .05, n[2] - .02); bd.add(this.kepala); this.kepala.add(bagian(M, k => {
+      Anak.kepala(k, C); for (const s of [-1, 1]) { k.box(s * .1, .308, -.262, .15, .044, .06, '#17120f', { rz: s * .5 }); k.box(s * .045, .108, -.243, .1, .034, .03, '#fff', { rz: s * .42, glow: .2 }); k.box(s * .045, .132, -.24, .11, .014, .034, '#5c1016', { rz: s * .42 }); k.box(s * .045, .084, -.238, .1, .014, .034, '#5c1016', { rz: s * .42 }); }
+      k.box(.055, .112, -.262, .024, .032, .012, '#ffc93a', { rz: .42, glow: .4 }); k.add(new THREE.ConeGeometry(.05, .1, 8), '#17120f', { x: 0, y: -.01, z: -.19, rx: Math.PI, sz: .6 }); k.box(.165, .17, -.172, .016, .11, .02, '#b0564a', { rz: .3, ry: -.6 }); for (const y of [.15, .19]) k.box(.165, y, -.176, .045, .01, .02, '#b0564a', { rz: .3, ry: -.6 }); })); // seringai bergigi emas, janggut, bekas luka
+    const a = this.lengan = new THREE.Group(); a.position.set(.27, 1.35, -.08); bd.add(a); a.add(bagian(M, k => { k.ball(0, 0, 0, .088, J, { n: 12, m: 9 }); Anak.ruas(k, [0, 0, 0], [.16, .2, -.04], .135, .14, J, { lebih: .04 }); k.ball(.16, .2, -.04, .068, J, { n: 10, m: 7 }); }));
+    const t = this.tangan = new THREE.Group(); t.position.set(.16, .2, -.04); a.add(t); t.add(bagian(M, k => { Anak.ruas(k, [0, 0, 0], [-.02, .25, -.03], .118, .118, J); k.ball(-.02, .32, -.035, .082, KL, { sy: .95, n: 12, m: 9 }); for (let i = 0; i < 4; i++) k.ball(-.075 + i * .036, .345, -.1, .026, KL, { sy: 1.5, n: 8, m: 6 }); k.ball(.05, .3, -.08, .028, KL, { sx: .8, sy: 1.6, n: 8, m: 6 }); Anak.ruas(k, [-.015, .2, -.025], [-.018, .25, -.03], .135, .135, '#dfe4ea'); }));
+    const f = this.kaki = new THREE.Group(); f.position.set(.14, .85, .06); bd.add(f); f.add(bagian(M, k => { k.ball(0, 0, 0, .12, CL, { n: 12, m: 9 }); Anak.ruas(k, [0, 0, 0], [.1, -.36, 0], .2, .2, CL, { lebih: .05 }); k.ball(.1, -.36, 0, .112, CL, { n: 11, m: 8 }); }));
+    const l = this.lutut = new THREE.Group(); l.position.set(.1, -.36, 0); f.add(l); l.add(bagian(M, k => { Anak.ruas(k, [0, 0, 0], [.03, -.36, 0], .2, .21, CL); k.rb(-.13, -.485, .33, .06, .135, '#f4f1e6', { b: .02, x: .03 }); k.rb(-.125, -.44, .31, .075, .125, '#17181c', { b: .025, x: .03 }); k.rb(-.12, -.405, .17, .09, .12, '#17181c', { b: .025, x: .03 }); }));
+  }
+  gerak(t, geser) { // mengayuh dengan satu kaki sambil mengacungkan kepalan
+    const q = t * .24, S = Math.sin(q), c = Math.cos(q); this.kaki.rotation.x = .08 + S * .62; this.lutut.rotation.x = -.08 - Math.max(0, c) * 1.05; this.badan.position.y = -Math.max(0, -c) * .035; this.badan.rotation.x = -S * .05;
+    this.b.rotation.z += (clamp(-geser * .45, -.26, .26) - this.b.rotation.z) * .2; this.papan.rotation.y = this.b.rotation.z * -.9; this.papan.position.y = Math.abs(Math.sin(t * .8)) * .008;
+    this.lengan.rotation.z = -.05 + Math.sin(t * .5) * .1; this.lengan.rotation.x = -.1 + Math.sin(t * .5) * .22; this.tangan.rotation.x = -.2 + Math.sin(t * .5 + .7) * .5; this.kepala.rotation.y = -.42 + Math.sin(t * .17) * .1; this.kepala.rotation.x = .18 + Math.sin(t * .5) * .06;
+  }
+}
+
 class Satpam { // satpam galak naik motor bebek, mengejar pemain sambil mengacungkan pentungan
   constructor(M) {
     const B = '#2c2327', P = '#7a5c70', KL = '#a8714a', g = this.g = new THREE.Group(), b = this.b = new THREE.Group(); g.add(b);

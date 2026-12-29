@@ -8,7 +8,7 @@ const CH = 40;    // panjang satu potong pemandangan
 
 /* ---------- atlas ---------- */
 const Atlas = {
-  size: 2960, tiles: {}, cx: 0, cy: 0, rowH: 0,
+  size: 3080, tiles: {}, cx: 0, cy: 0, rowH: 0,
   init() {
     const c = this.c = document.createElement('canvas'); c.width = 1024; c.height = this.size;
     const g = this.g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 1024, this.size);
@@ -53,7 +53,10 @@ const hijau = (n, a) => text(n, 240, 110, '#0b7a4a', '#fff', a, frame('#fff'));
     this.tile('bulluk', 32, 32, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 32, 32); }); // punggung Mang Bulluk polos
     this.tile('satpam', 150, 104, (g) => { // punggung kaus satpam: huruf stensil putih sedikit melengkung
       const c = '#7a5c70'; g.fillStyle = c; g.fillRect(0, 0, 150, 104); g.textAlign = 'center'; g.textBaseline = 'middle'; [...'SATPAM'].forEach((h, i) => { const u = i - 2.5; g.save(); g.translate(75 + u * 23.4 + (i === 5 ? 2 : 0), 33 + u * u * .7); g.rotate(u * .035); g.scale(i === 5 ? .8 : .95, 1.25); g.font = '900 33px Georgia, "Times New Roman", serif'; g.fillStyle = g.strokeStyle = '#f6f3f4'; g.lineWidth = 1.6; g.strokeText(h, 0, 0); g.fillText(h, 0, 0); g.fillStyle = c; g.fillRect(-1.1, -20, 2.2, 40); g.restore(); }); });
+    this.tile('dilarang', 116, 116, (g) => { // punggung skateboarder jahat: dilarang inline skate
+      g.fillStyle = '#1d2029'; g.fillRect(0, 0, 116, 116); g.fillStyle = '#f4f1e6'; g.beginPath(); g.moveTo(40, 26); g.lineTo(62, 26); g.lineTo(63, 50); g.quadraticCurveTo(84, 53, 85, 68); g.lineTo(38, 68); g.closePath(); g.fill(); g.fillRect(36, 71, 50, 5); for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(41 + i * 13.4, 83, 5.6, 0, 7); g.fill(); } g.fillStyle = '#1d2029'; g.fillRect(44, 38, 19, 4); g.strokeStyle = '#ff2d35'; g.lineWidth = 11; g.beginPath(); g.arc(58, 57, 47, 0, 7); g.stroke(); g.beginPath(); g.moveTo(25, 24); g.lineTo(91, 90); g.stroke(); });
     this.tile('satpamdepan', 64, 48, (g) => { g.fillStyle = '#7a5c70'; g.fillRect(0, 0, 64, 48); g.fillStyle = '#f6f3f4'; g.beginPath(); g.moveTo(43, 9); g.lineTo(53, 12); g.lineTo(52, 21); g.lineTo(46, 26); g.lineTo(40, 21); g.lineTo(39, 12); g.fill(); });
+    for (const n of ['satpam', 'satpamdepan', 'dilarang']) { const t = this.tiles[n], a = 3 / 1024, b = 3 / this.size; t[0] += a; t[1] += b; t[2] -= 2 * a; t[3] -= 2 * b; } // jauhkan dari tepi putih atlas
     this.tile('lambang', 128, 96, (g) => { // lambang karangan sendiri: kepala burung merah bergaris hitam
       const p = () => { g.beginPath(); g.moveTo(10, 40); g.lineTo(42, 30); g.quadraticCurveTo(56, 8, 84, 14); g.quadraticCurveTo(108, 20, 106, 44); g.lineTo(120, 58); g.lineTo(104, 62); g.lineTo(112, 78); g.lineTo(92, 74); g.lineTo(90, 88); g.lineTo(74, 72); g.quadraticCurveTo(56, 66, 46, 52); g.lineTo(14, 54); g.lineTo(30, 46); g.closePath(); };
       g.lineJoin = 'round'; p(); g.strokeStyle = '#15171d'; g.lineWidth = 13; g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = 6; g.stroke(); g.fillStyle = '#e0252b'; g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(58, 32); g.lineTo(80, 26); g.lineTo(74, 38); g.fill(); g.beginPath(); g.moveTo(62, 50); g.lineTo(96, 40); g.lineTo(80, 60); g.fill(); });
