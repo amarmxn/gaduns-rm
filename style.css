@@ -98,9 +98,9 @@ h1 i{display:inline-block;width:.62em;height:.62em;margin:0 .05em;vertical-align
 #lDaftar [data-juara]{background:var(--kuning)}#lDaftar .aku{background:var(--hijau);color:var(--krem)}
 @media(pointer:fine){#skill{width:auto;right:10px}}
 
-#pStage{display:flex;flex-direction:column;gap:14px}#pStage header{display:flex;align-items:center;gap:12px}#sKartu{flex:1;min-height:0;display:grid;grid-template-rows:1fr 1fr;gap:16px;padding:0 6px 4px}
+#pStage{display:flex;flex-direction:column;gap:14px}#pStage header{display:flex;align-items:center;gap:12px}#sKartu{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:12px;padding:0 6px 4px}
 #sKartu button{position:relative;overflow:hidden;padding:0;border:5px solid var(--ink);border-radius:20px;background:var(--ink);text-align:left;filter:saturate(.75) brightness(.86)}#sKartu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#sKartu b{position:absolute;left:14px;bottom:44px;font:400 clamp(44px,15vw,66px)/1 "Lilita One",Impact,sans-serif;color:var(--kuning);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;transform:skewX(-8deg)}#sKartu span{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:var(--krem);font-size:16px;line-height:1.2;padding:9px 16px}
+#sKartu b{position:absolute;left:14px;bottom:44px;font:400 clamp(34px,min(11.5vw,7vh),52px)/1 "Lilita One",Impact,sans-serif;white-space:nowrap;color:var(--kuning);-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;transform:skewX(-8deg)}#sKartu span{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:var(--krem);font-size:clamp(13.5px,4.1vw,16px);white-space:nowrap;line-height:1.2;padding:9px 16px}
 #sKartu [aria-checked=true]{filter:none;border-color:var(--kuning);outline:4px solid var(--ink)}#sKartu .pakai{animation:pakaiS .16s 4 alternate}@keyframes pakaiS{to{filter:brightness(1.7)}}
 @media(prefers-reduced-motion:reduce){#sKartu .pakai{animation:none}}
 @media(max-height:620px){#menu header{gap:4px}h1{font-size:40px;-webkit-text-stroke-width:8px}}

@@ -8,7 +8,7 @@ const CH = 40;    // panjang satu potong pemandangan
 
 /* ---------- atlas ---------- */
 const Atlas = {
-  size: 2320, tiles: {}, cx: 0, cy: 0, rowH: 0,
+  size: 2620, tiles: {}, cx: 0, cy: 0, rowH: 0,
   init() {
     const c = this.c = document.createElement('canvas'); c.width = 1024; c.height = this.size;
     const g = this.g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 1024, this.size);
@@ -358,5 +358,5 @@ const Dunia = {
     if (v === 2) for (const x of [-3.2, 0, 3.2]) { k.box(x, 15.2, -22, 1.9, 2.8, .05, ['#ffd21f', '#e5322d', '#7cc93f'][(x + 3.2) / 3.2 | 0]); k.dec('pusaran', x, 15.3, -21.95, 1.4, 1.4, { glow: .4 }); }
     if (v === 1 || v === 3) for (let j = 0; j < 2; j++) { const z = 12 + j * 16; for (let i = 0; i < 15; i++) { const x = -10.4 + i * 1.486, y = 13.4 + Math.pow(x / 10.4, 2) * 1.8; k.box(x, y, -z, 1.55, .03, .03, '#33383f', { rz: Math.atan(x * 3.6 / 108) }); k.add(new THREE.ConeGeometry(.3, .65, 3), ['#e5322d', '#ffd21f', '#2bb673', '#35c8f0'][i % 4], { x, y: y - .35, z: -z, rx: Math.PI, flat: 1 }); } }
   },
-  init() { this.geo = {}; for (const [n, f] of [['masjid', 'masjid'], ['stadion', 'stadion']]) { const k = new Kit(); this[f](k); this.geo[n] = k.build(); } for (const z of ['bulevar', 'danau', 'sawah', 'kampung', 'gor', 'papuri']) this.geo[z] = (z === 'papuri' ? [0, 1, 2, 3, 4] : [0, 1, 2]).map(v => { const k = new Kit(); this[z](k, v); return k.build(); }); },
+  init() { this.geo = {}; for (const [n, f] of [['masjid', 'masjid'], ['stadion', 'stadion']]) { const k = new Kit(); this[f](k); this.geo[n] = k.build(); } for (const z of ['bulevar', 'danau', 'sawah', 'kampung', 'gor', 'papuri', 'tsm']) this.geo[z] = (z === 'papuri' || z === 'tsm' ? [0, 1, 2, 3, 4] : [0, 1, 2]).map(v => { const k = new Kit(); this[z](k, v); return k.build(); }); },
 };
