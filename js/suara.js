@@ -33,9 +33,9 @@ const Suara = {
   dorong(k) { this.hiss(.17, 700 + k * 700, .26 + k * .12, { to: 2600 + k * 1400, q: 1 }); this.tone(130 + k * 60, .09, { to: 70, v: .16 }); }, lontar(mega) { this.hiss(mega ? .9 : .5, 500, .4, { to: 4200, q: 1.1 }); this.tone(220, mega ? .6 : .35, { to: mega ? 1100 : 760, v: .2, w: 'triangle' }); },
   // gemuruh roda di aspal, mengikuti kecepatan
   roda(v) { const c = this.ctx; if (!c) return; if (!this.rg) { if (!v) return; const s = c.createBufferSource(), q = this.rq = c.createBiquadFilter(); this.rg = c.createGain(); this.rg.gain.value = 0; s.buffer = this.noise; s.loop = true; q.type = 'bandpass'; q.Q.value = 1.1; s.connect(q).connect(this.rg).connect(this.out); s.start(); } this.rg.gain.setTargetAtTime(v ? .035 + v * .0018 : 0, c.currentTime, .05); this.rq.frequency.setTargetAtTime(260 + v * 22, c.currentTime, .1); },
-  gonggong(v = .3) { // dua gonggongan berat, didahului geraman pendek
-    const c = this.ctx; if (!c) return; const t0 = c.currentTime; this.tone(82, .3, { t: t0, to: 66, w: 'sawtooth', v: v * .5, lp: 520, a: .05 }); this.hiss(.26, 240, v * .5, { t: t0, q: 2 });
-    [.12, .36].forEach((d, i) => { const t = t0 + d; for (const [f, q, k] of [[620, 3, 1.5], [1250, 4, 1], [2300, 5, .4]]) this.tone(i ? 400 : 440, .15, { t, to: i ? 135 : 150, w: 'sawtooth', v: v * k, ft: 'bandpass', lp: f, q, a: .01 }); this.tone(210, .12, { t, to: 85, v: v * .8, a: .008 }); this.hiss(.09, 1100, v * .8, { t, to: 500, q: 1.3 }); }); },
+  peluit(v = .3) { // priit, priiit! peluit satpam bergetar, disusul gas motor bebek
+    const c = this.ctx; if (!c) return; const t0 = c.currentTime; for (const [d, n] of [[0, 5], [.19, 11]]) for (let i = 0; i < n; i++) { const t = t0 + d + i * .027; this.tone(i % 2 ? 2780 : 2540, .034, { t, w: 'triangle', v: v * .42, a: .005 }); this.tone(i % 2 ? 2830 : 2590, .03, { t, v: v * .2, a: .005 }); this.hiss(.028, 3000, v * .16, { t, q: 5 }); }
+    for (let i = 0; i < 9; i++) this.tone(78 + i * 7, .05, { t: t0 + .1 + i * (.05 - i * .002), to: 52 + i * 5, w: 'sawtooth', v: v * .32, lp: 620 }); },
   tabrak() { this.hiss(.45, 900, .7, { to: 120, ft: 'lowpass' }); this.tone(150, .35, { to: 45, v: .5 }); [523, 1300, 2100].forEach((f, i) => this.tone(f, .3, { v: .05, w: 'square', t: this.ctx && this.ctx.currentTime + i * .02 })); },
   sandung() { this.tone(190, .16, { to: 80, v: .4, w: 'triangle' }); this.hiss(.12, 500, .3); },
   daya() { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, .16, { v: .11, w: 'square', lp: 3000, t: this.ctx && this.ctx.currentTime + i * .06 })); },

@@ -8,7 +8,7 @@ const CH = 40;    // panjang satu potong pemandangan
 
 /* ---------- atlas ---------- */
 const Atlas = {
-  size: 2860, tiles: {}, cx: 0, cy: 0, rowH: 0,
+  size: 2960, tiles: {}, cx: 0, cy: 0, rowH: 0,
   init() {
     const c = this.c = document.createElement('canvas'); c.width = 1024; c.height = this.size;
     const g = this.g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 1024, this.size);
@@ -38,7 +38,7 @@ const Atlas = {
     text('bakso', 130, 60, '#fff', '#d9261c', ['BAKSO']);
     [['warkop', '#d9261c', '#ffd21f', 'WARKOP'], ['soto', '#ffd21f', '#17224d', 'SOTO AYAM'], ['padang', '#0f7a4b', '#ffd21f', 'RM PADANG'], ['ban', '#17224d', '#fff', 'TAMBAL BAN'], ['pulsa', '#1f9ad6', '#fff', 'PULSA'], ['cukur', '#fff', '#c21f4a', 'PANGKAS'], ['kopi', '#5a2d18', '#ffe9c4', 'ES KOPI'], ['laundry', '#7fd6e8', '#17224d', 'LAUNDRY']].forEach(a => text(a[0], 160, 60, a[1], a[2], [a[3]]));
 const hijau = (n, a) => text(n, 240, 110, '#0b7a4a', '#fff', a, frame('#fff'));
-    hijau('rambu0', ['GEDEBAGE 1 KM', 'PASAR 2 KM']); hijau('rambu1', ['AWAS', 'ANJING GALAK']); hijau('rambu2', ['< AL JABBAR', 'STADION GBLA >']);
+    hijau('rambu0', ['GEDEBAGE 1 KM', 'PASAR 2 KM']); hijau('rambu1', ['AWAS', 'SATPAM GALAK']); hijau('rambu2', ['< AL JABBAR', 'STADION GBLA >']);
     text('summa', 250, 60, '#fff6cf', '#17452c', ['SUMMA BANDUNG']); text('gbla', 200, 70, '#1f4fae', '#fff', ['GBLA']); text('bobotoh', 160, 60, '#1f4fae', '#fff', ['BANDUNG JUARA']); text('batagor', 160, 60, '#d9261c', '#fff', ['BATAGOR']); text('seblak', 160, 60, '#ff7a2a', '#fff', ['SEBLAK']); text('cilok', 160, 60, '#ffd21f', '#17224d', ['CILOK']); text('surabi', 160, 60, '#5a2d18', '#ffe9c4', ['SURABI']);
     this.tile('sisik', 192, 192, (g, w) => { g.fillStyle = '#3f7f93'; g.fillRect(0, 0, w, w); const W = ['#4d93a8', '#6fb3c4', '#356f86', '#8fc9d2', '#4d93a8', '#d9b45a', '#5aa3a0', '#a9d6de']; for (let j = 0; j < 14; j++) for (let i = -1; i < 13; i++) { const x = i * 16 + (j % 2) * 8 + 8, y = j * 14; g.fillStyle = W[(i * 5 + j * 3 + 16) % 8]; g.beginPath(); g.moveTo(x - 8, y); g.quadraticCurveTo(x - 7, y + 12, x, y + 19); g.quadraticCurveTo(x + 7, y + 12, x + 8, y); g.fill(); g.strokeStyle = '#eef4f6'; g.lineWidth = 1.4; g.stroke(); } });
     this.tile('genteng', 96, 96, (g) => { g.fillStyle = '#b5522f'; g.fillRect(0, 0, 96, 96); for (let j = 0; j < 8; j++) for (let i = -1; i < 9; i++) { g.fillStyle = (i + j * 3) % 4 ? '#c8623a' : '#a8482a'; g.beginPath(); g.arc(i * 12 + (j % 2) * 6 + 6, j * 12 + 4, 6.4, 0, 3.15); g.fill(); } });
@@ -51,6 +51,7 @@ const hijau = (n, a) => text(n, 240, 110, '#0b7a4a', '#fff', a, frame('#fff'));
     // punggung kaus: gambar saja, tanpa nama dan nomor
     const nama = (g, t, x, y, z, w) => { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = w; g.font = z + F; g.fillText(t, x, y); }, petir = (g, x, y, z, w) => { g.fillStyle = w; g.beginPath(); [[.12, -.5], [-.3, .08], [-.02, .08], [-.14, .5], [.32, -.12], [.04, -.12]].forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](x + a * z, y + b * z)); g.fill(); }, tapak = (g, x, y, z, w) => { g.fillStyle = w; for (const [a, b, p, q] of [[0, .16, .24, .2], [-.33, -.08, .095, .12], [-.13, -.27, .095, .13], [.13, -.27, .095, .13], [.33, -.08, .095, .12]]) { g.beginPath(); g.ellipse(x + a * z, y + b * z, p * z, q * z, 0, 0, 7); g.fill(); } };
     this.tile('bulluk', 32, 32, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 32, 32); }); // punggung Mang Bulluk polos
+    this.tile('satpam', 104, 88, (g) => { g.fillStyle = '#1c2a52'; g.fillRect(0, 0, 104, 88); g.strokeStyle = '#ffd21f'; g.lineWidth = 3; g.strokeRect(6, 6, 92, 76); nama(g, 'SATPAM', 52, 46, 22, '#ffd21f'); });
     this.tile('lambang', 128, 96, (g) => { // lambang karangan sendiri: kepala burung merah bergaris hitam
       const p = () => { g.beginPath(); g.moveTo(10, 40); g.lineTo(42, 30); g.quadraticCurveTo(56, 8, 84, 14); g.quadraticCurveTo(108, 20, 106, 44); g.lineTo(120, 58); g.lineTo(104, 62); g.lineTo(112, 78); g.lineTo(92, 74); g.lineTo(90, 88); g.lineTo(74, 72); g.quadraticCurveTo(56, 66, 46, 52); g.lineTo(14, 54); g.lineTo(30, 46); g.closePath(); };
       g.lineJoin = 'round'; p(); g.strokeStyle = '#15171d'; g.lineWidth = 13; g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = 6; g.stroke(); g.fillStyle = '#e0252b'; g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(58, 32); g.lineTo(80, 26); g.lineTo(74, 38); g.fill(); g.beginPath(); g.moveTo(62, 50); g.lineTo(96, 40); g.lineTo(80, 60); g.fill(); });
@@ -87,7 +88,7 @@ const hijau = (n, a) => text(n, 240, 110, '#0b7a4a', '#fff', a, frame('#fff'));
     const graf = (n, w, bg, kata, c1, c2) => this.tile(n, w, 92, (g) => {
       g.fillStyle = bg; g.fillRect(0, 0, w, 92); for (let i = 0; i < 13; i++) { g.fillStyle = [c1, c2, '#fff', '#17181c'][i % 4]; g.globalAlpha = i % 4 > 1 ? .25 : .55; g.beginPath(); g.arc((i * 83) % w, (i * 37) % 92, 7 + (i * 11) % 22, 0, 7); g.fill(); } g.globalAlpha = 1;
       g.save(); g.translate(w / 2, 50); g.transform(1, -.06, -.16, 1, 0, 0); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; let s = 66; g.font = s + F; s *= Math.min(1, w * .82 / g.measureText(kata).width); g.font = s + F; g.strokeStyle = '#17181c'; g.lineWidth = 15; g.strokeText(kata, 3, 4); g.strokeStyle = '#fff'; g.lineWidth = 7; g.strokeText(kata, 0, 0); const q = g.createLinearGradient(0, -30, 0, 30); q.addColorStop(0, c1); q.addColorStop(1, c2); g.fillStyle = q; g.fillText(kata, 0, 0); g.restore(); });
-    graf('graf0', 240, '#2f3a56', 'PAPURI', '#ffd21f', '#ff5a7a'); graf('graf1', 240, '#1f6f63', 'GADUNS', '#8fd41f', '#ffd21f'); graf('graf2', 200, '#6d2f7c', 'ROLL!', '#35c8f0', '#fff36b'); graf('graf3', 200, '#c2452d', 'HUSKY', '#fff', '#ffd21f');
+    graf('graf0', 240, '#2f3a56', 'PAPURI', '#ffd21f', '#ff5a7a'); graf('graf1', 240, '#1f6f63', 'GADUNS', '#8fd41f', '#ffd21f'); graf('graf2', 200, '#6d2f7c', 'ROLL!', '#35c8f0', '#fff36b'); graf('graf3', 200, '#c2452d', 'SATPAM', '#fff', '#ffd21f');
     text('ojek', 130, 90, '#1fa64a', '#fff', ['OJEK', 'GADUN']); text('paket', 130, 90, '#ff7a2a', '#fff', ['PAKET', 'KILAT']); text('sayur', 130, 60, '#fff', '#1f7a4a', ['PASAR']);
     text('gapura', 250, 60, '#17452c', '#ffd21f', ['PAPURI SKATEPARK'], frame('#fff6cf')); text('lomba', 500, 70, '#17452c', '#fff6cf', ['PAPURI JAM  NUNDUK DULU!'], (g, w, h) => { g.fillStyle = '#ffd21f'; g.fillRect(0, 0, w, 7); g.fillRect(0, h - 7, w, 7); });
     const t = this.tex = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;

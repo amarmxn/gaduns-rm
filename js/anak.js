@@ -63,7 +63,7 @@ const Anak = {
     this.tempel(k, q, { x: px, y: py + .07, z: pz, rx: -L });
     const t = (x, y) => [px + x, py + .07 + y * Math.cos(L), pz - y * Math.sin(L)];
     k.rb(-D / 2 * .95 - pz, py - .1, D * .95, .2, w * .94, C.celana, { b: .06, x: px }); // panggul
-    for (const s of [-1, 1]) { // tangan: bahu, siku, telapak
+    for (const s of C.satu ? [-1] : [-1, 1]) { // tangan: bahu, siku, telapak (satu: tangan kanan dibuat terpisah)
       const [e, h] = P.tangan[s < 0 ? 0 : 1], b = t(s * (w / 2 + .035), H - .07), polos = C.atasan === 'basket', pj = ['hoodie', 'panjang', 'jaket'].includes(C.atasan), fl = C.atasan === 'flanel', lc = C.atasan === 'belang' ? C.baju2 : c, tl = fl ? { tile: 'kotak', lebih: .04 } : { lebih: .04 }, f = fl ? '#fff' : lc;
       if (polos) { k.ball(...b, .065, S, { n: 8, m: 6 }); this.ruas(k, b, e, .09, .09, S, { lebih: .03 }); } else { k.ball(...b, .082, fl ? '#b3222a' : lc, { n: 9, m: 6 }); const m = pj ? e : b.map((v, i) => v + (e[i] - v) * .68); this.ruas(k, b, m, .135, .14, f, tl); if (!pj) this.ruas(k, m, e, .09, .09, S, { lebih: .03 }); }
       k.ball(...e, pj ? .066 : .05, pj ? lc : S, { n: 8, m: 6 }); this.ruas(k, e, h, pj ? .115 : .078, pj ? .115 : .078, pj ? lc : S); k.ball(...h, .058, S, { n: 8, m: 6 }); if (C.pelindung) { k.ball(e[0], e[1], e[2] + .02, .075, '#23262e', { n: 8, m: 6 }); this.ruas(k, h.map((v, i) => v + (e[i] - v) * .15), h.map((v, i) => v + (e[i] - v) * .45), .105, .105, '#23262e'); } else if (s > 0 && C.plester) this.ruas(k, h.map((v, i) => v + (e[i] - v) * .2), h.map((v, i) => v + (e[i] - v) * .36), .092, .092, C.baju2);
