@@ -642,7 +642,7 @@ function lukis(dt) {
 /* ---------- putaran ---------- */
 let akhir = 0, fr = 0, frT = 0, rem = 0;
 function maju(dt) { // dipisah dari gambar supaya bisa diuji tanpa layar
-  if (mode === 'lari') { const n = Math.ceil(dt / .0125); for (let i = 0; i < n && mode === 'lari'; i++) langkah(dt / n); }
+  if (mode === 'lari') { const n = Math.ceil(dt / .0125); for (let i = 0; i < n && mode === 'lari'; i++) langkah(dt / n); Suara.cepat(1 + clamp((laju(d) - 11.5) / 14, 0, 1) * .055); }
   else if (mode === 'aksi') { T += dt; aksi += dt; if (aksi >= AKSI) mulaiSkill(); }
   else if (mode === 'mati') { T += dt; mati += dt; if (v < 0) { const s = Math.min(0, v + dt * 8); d = Math.max(0, d + (sebab === 'tabrak' ? v * dt : 0)); v = s; } P.vy -= G0 * dt; P.y = Math.max(P.sup > 0 && sebab === 'satpam' ? P.sup : 0, P.y + P.vy * dt); if (mati > .5 && !rem) { rem = 1; teriak(.6); } if (mati > 1.35) { rem = 0; selesai(); } } else T += dt;
 }
