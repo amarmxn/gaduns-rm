@@ -77,7 +77,7 @@ const Wajah = {
   W: 240, H: 252,
   D: { // iris, alis (tebal, miring, warna), mulut, jenggot
     bulluk: { mulut: 'kalem' }, faris: { iris: '#6b3a1c', alis: [11, .2], mulut: 'yakin' }, rt: { iris: '#4a2c18', alis: [9, -.02], mulut: 'lebar', ramah: 1 }, tyo: { alis: [8, .16], mulut: 'datar', kumis: 1 }, dosen: { alis: [9, .05], mulut: 'gigi', kumis: 1 },
-    jp: { iris: '#3a2417', alis: [9, .14], mulut: 'yakin' }, hacker: { iris: '#5a3a22', alis: [10, .08], mulut: 'kalem', kumis: .7 }, auditor: { mulut: 'yakin' }, opik: { mulut: 'datar' },
+    jp: { iris: '#3a2417', alis: [9, .14], mulut: 'yakin' }, hacker: { iris: '#5a3a22', alis: [10, .08], mulut: 'kalem', kumis: .7 }, auditor: { mulut: 'yakin' }, opik: { mulut: 'datar' }, aly: { iris: '#3f2616', alis: [10, .04], mulut: 'yakin', ramah: 1 },
   },
   init() { for (const T of TOKOH) Atlas.tile('wajah-' + T.id, this.W, this.H, g => this.gambar(g, T, this.D[T.id] || {})); },
   // satuan: 1 = ,38 lebar kepala; x kanan gambar, y ke atas dalam ukuran model
