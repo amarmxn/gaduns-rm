@@ -49,8 +49,8 @@ class Pelari {
         k.rb(-D / 2 - .012, -.14, D + .024, .24, W + .03, T.baju, { b: .05 }); k.dec(T.tile, 0, H / 2 - .06, D / 2 + .016, W - .08, H + .12); k.box(0, H / 2 - .05, -D / 2 - .012, W * .46, H + .06, .02, '#17181c'); k.dec('kausrt', 0, H / 2 - .03, -D / 2 - .028, W * .44, H + .02, { ry: Math.PI });
         for (const s of [-1, 1]) { k.box(s * W * .25, H / 2 - .07, -D / 2 - .03, .045, H + .1, .025, '#cfe0f5'); k.box(s * W * .2, H - .01, -D / 2 + .02, .16, .05, .16, '#cfe0f5', { rz: s * .5 }); } k.dec('lengan', -W * .37, H * .66, -D / 2 - .034, .11, .05, { ry: Math.PI }); k.cyl(0, H + .02, 0, .11, .14, .06, '#17181c'); }
       else if (tyo) { k.rb(-D / 2 - .014, -.12, D + .028, .26, W + .04, T.baju, { b: .06 }); k.dec('tyo', 0, H / 2 - .05, D / 2 + .018, W - .1, H + .08); k.dec('kaustyo', 0, H / 2 - .02, -D / 2 - .018, W - .06, H + .06, { ry: Math.PI }); k.cyl(0, H + .02, 0, .115, .145, .06, '#26282e'); }
-      else if (hk) { // kaus hitam longgar, polos di depan, pentagram di punggung
-        k.rb(-D / 2 - .016, -.15, D + .032, .32, W + .05, T.baju, { b: .06 }); k.dec('maestro', 0, H / 2 - .05, D / 2 + .02, W - .06, H + .1); k.cyl(0, H + .02, 0, .115, .145, .06, '#26282e'); }
+      else if (hk) { // kaus hitam longgar, </> di dada, pentagram di punggung
+        k.rb(-D / 2 - .016, -.15, D + .032, .32, W + .05, T.baju, { b: .06 }); k.dec('maestro', 0, H / 2 - .05, D / 2 + .02, W - .06, H + .1); k.dec('kode', 0, H / 2 - .02, -D / 2 - .02, W - .06, H + .06, { ry: Math.PI }); k.cyl(0, H + .02, 0, .115, .145, .06, '#26282e'); }
       else if (au) { // kaus hitam lengan panjang, coretan pudar di dada
         k.rb(-D / 2 - .014, -.13, D + .028, .28, W + .04, T.baju, { b: .06 }); k.dec('auditor', 0, H / 2 - .05, D / 2 + .018, W - .08, H + .08); k.dec('auditdepan', 0, H / 2 - .02, -D / 2 - .018, W - .06, H + .06, { ry: Math.PI }); k.cyl(0, H + .02, 0, .11, .14, .06, '#22252b'); }
       else if (op) { // jersey biru berkerah putih, kartu pegawai pabrik di pinggang
