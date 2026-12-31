@@ -191,7 +191,14 @@ class Kit {
       for (const u of L) if (V.indexOf(u) > V.indexOf(v)) for (let k = 0; k < 3; k++) { const c = v.clone().lerp(u, .4 + k * .1).normalize(); X.copy(u).sub(v).normalize(); Y.crossVectors(c, X).normalize(); X.crossVectors(Y, c); const S = new THREE.BoxGeometry(.13, .035, .02); S.applyMatrix4(M.makeBasis(X, Y, c)); S.translate(c.x, c.y, c.z); this.add(S, '#16307e'); } } return this; }
   strip(x0, x1, y, col, z0 = 0, z1 = CH, n = 10, o) { const G = new THREE.PlaneGeometry(x1 - x0, z1 - z0, 1, n); G.rotateX(-Math.PI / 2); return this.add(G, col, Object.assign({ x: (x0 + x1) / 2, y, z: -(z0 + z1) / 2 }, o)); }
   wheels(us, r, w, t = .22) { for (const u of us) for (const s of [-1, 1]) { const x = s * (w / 2 - t / 2 + .02); this.cyl(x, r, -u, r, r, t, '#1d1f26', { rz: Math.PI / 2, n: 14 }); this.cyl(x + s * .02, r, -u, r * .5, r * .5, t, '#c8ccd4', { rz: Math.PI / 2, n: 10 }); } return this; }
-  build() { const g = new THREE.BufferGeometry(), f = (n, a, k) => g.setAttribute(n, new THREE.Float32BufferAttribute(a, k)); f('position', this.p, 3); f('normal', this.n, 3); f('color', this.c, 3); f('uv', this.u, 2); f('glow', this.g, 1); g.computeBoundingSphere(); return g; }
+  // titik yang persis sama dipakai bersama lewat indeks: gambarnya tidak berubah, memori kartu gambar jauh lebih hemat
+  rapat() {
+    const A = [[this.p, 3], [this.n, 3], [this.c, 3], [this.u, 2], [this.g, 1]].map(([a, k]) => [new Float32Array(a), k]), n = this.p.length / 3, B = A.map(([a, k]) => [new Uint32Array(a.buffer), k]), Z = 1 << Math.ceil(Math.log2(n * 2 + 2)), H = new Int32Array(Z).fill(-1), I = new Uint32Array(n), W = new Uint32Array(n); let m = 0;
+    for (let i = 0; i < n; i++) { let h = 2166136261; for (const [b, k] of B) for (let j = i * k, e = j + k; j < e; j++) h = Math.imul(h ^ b[j], 16777619) ^ h >>> 15; h = (h ^ h >>> 13) & Z - 1;
+      for (;;) { const w = H[h]; if (w < 0) { H[h] = m; W[m] = i; I[i] = m++; break; } const o = W[w]; let sama = true; for (const [b, k] of B) { for (let j = 0; j < k; j++) if (b[o * k + j] !== b[i * k + j]) { sama = false; break; } if (!sama) break; } if (sama) { I[i] = w; break; } h = h + 1 & Z - 1; } }
+    const G = A.map(([a, k]) => { const r = new Float32Array(m * k); for (let i = 0; i < m; i++) for (let j = 0; j < k; j++) r[i * k + j] = a[W[i] * k + j]; return r; }); return [G, m < 65536 ? new Uint16Array(I) : I];
+  }
+  build() { const [A, I] = this.rapat(); [this.p, this.n, this.c, this.u, this.g] = A; const g = new THREE.BufferGeometry(), f = (n, a, k) => g.setAttribute(n, new THREE.BufferAttribute(a, k)); g.setIndex(new THREE.BufferAttribute(I, 1)); f('position', this.p, 3); f('normal', this.n, 3); f('color', this.c, 3); f('uv', this.u, 2); f('glow', this.g, 1); g.computeBoundingSphere(); return g; }
 }
 
 /* ---------- kendaraan dan rintangan ---------- */

@@ -23,8 +23,8 @@ const Garis = {
   },
   // rata-rata arah permukaan pada titik yang sama, supaya garis tepi tidak pecah di sudut
   haluskan(G) {
-    if (G.attributes.halus) return G; const P = G.attributes.position.array, N = G.attributes.normal.array, n = P.length / 3, peta = new Map(), id = new Int32Array(n), J = []; let j = 0;
-    for (let i = 0; i < n; i++) { const k = Math.round(P[i * 3] * 900) * 73856093 ^ Math.round(P[i * 3 + 1] * 900) * 19349663 ^ Math.round(P[i * 3 + 2] * 900) * 83492791; let v = peta.get(k); if (v === undefined) { v = j++; peta.set(k, v); J.push(0, 0, 0); } id[i] = v; for (let a = 0; a < 3; a++) J[v * 3 + a] += N[i * 3 + a]; }
+    if (G.attributes.halus) return G; const P = G.attributes.position.array, N = G.attributes.normal.array, n = P.length / 3, I = G.index && G.index.array, peta = new Map(), id = new Int32Array(n), J = []; let j = 0;
+    for (let i = 0; i < n; i++) { const k = Math.round(P[i * 3] * 900) * 73856093 ^ Math.round(P[i * 3 + 1] * 900) * 19349663 ^ Math.round(P[i * 3 + 2] * 900) * 83492791; let v = peta.get(k); if (v === undefined) { v = j++; peta.set(k, v); J.push(0, 0, 0); } id[i] = v; if (!I) for (let a = 0; a < 3; a++) J[v * 3 + a] += N[i * 3 + a]; } if (I) for (const i of I) for (let a = 0; a < 3; a++) J[id[i] * 3 + a] += N[i * 3 + a]; // bobotnya per sudut segitiga
     const H = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const v = id[i] * 3, l = Math.hypot(J[v], J[v + 1], J[v + 2]) || 1; for (let a = 0; a < 3; a++) H[i * 3 + a] = J[v + a] / l || N[i * 3 + a]; } G.setAttribute('halus', new THREE.BufferAttribute(H, 3)); return G;
   },
   pasang(o) { const L = []; o.traverse(m => { if (m.isMesh && !m.isInstancedMesh && !m.garis && m.geometry.attributes.glow && m.material !== this.mat) L.push(m); }); for (const m of L) { const t = m.garis = new THREE.Mesh(this.haluskan(m.geometry), this.mat); t.frustumCulled = m.frustumCulled; m.add(t); } return o; },
