@@ -284,7 +284,7 @@ const Trik = {
   batal() { this.on = null; pel.salto(); },
   mulai() { // di jalan: lompat dulu; di udara: hanya bila sisa waktu melayang cukup
     if (mode !== 'lari' || this.on || DY.layangan > 0) return; if (P.ramp && P.dasar) { this.nanti = true; return; } if (this.jeda > 0) return; if (P.dasar) lompat(); const h = P.y - P.sup, sisa = (P.vy + Math.sqrt(Math.max(0, P.vy * P.vy + 2 * gaya() * h))) / gaya(); if (sisa < .36) return; const R = P.layang && sisa > .75;
-    P.guling = 0; this.on = pick(TRIK.filter(t => t.n !== this.lalu && (R || !t.r))); this.lalu = this.on.n; this.t = 0; this.lama = R ? Math.min(1.05, sisa * .85) : Math.min(.64, sisa * .92); this.lewat = false; Suara.trik(); pesan(this.on.n + '!');
+    P.guling = 0; this.on = pick(TRIK.filter(t => t.n !== this.lalu && (R || !t.r))); this.lalu = this.on.n; this.t = 0; this.lama = R ? Math.min(1.05, sisa * .85) : Math.min(.64, sisa * .92); this.lewat = false; Suara.trik(); Suara.sebut(this.on.n); pesan(this.on.n + '!');
   },
   beri(p, label) { this.kombo = T - this.akhir < 5 ? this.kombo + 1 : 1; this.akhir = T; this.n++; const s = Math.round(p * Math.min(2, 1 + (this.kombo - 1) * .25)) * pengali(); skor += s; isi(6); Suara.mendarat(this.kombo); getar(20); pesan((label || (this.kombo > 1 ? 'Kombo ' + this.kombo + '!' : 'Mulus!')) + ' +' + fmt(s)); },
   mendarat() { const o = this.on; if (!o) return; const p = this.t / this.lama; this.batal(); this.jeda = this.JEDA; if (p < .8) { this.kombo = 0; pesan('Kurang mulus!'); return; } percik(P.x, P.y + .2, .1, 12, ['#ffd21f', '#7cc93f', '#fff'], 1); this.beri(o.p * (this.lewat ? 2 : 1), this.lewat && 'Lewat rintangan!'); },
@@ -304,7 +304,7 @@ const Grind = {
     const o = this.target(); if (!o || !ATAP.has(o.type) && !o.J.prof || this.waktu(o) > 1.6) { pesan(stage().cari); return; } this.fase = 'cari'; this.t = 1.7; this.lajur = P.lane;
   },
   naik(o, w) { this.dari = this.atas; const t = Math.max(.13, w); P.layang = 0; P.vy = Math.min(27, (depan(o) + .12 - P.y + G0 * t * t / 2) / t); P.dasar = false; P.guling = 0; this.fase = 'naik'; this.t = 1.2; },
-  mulai() { this.fase = 'gesek'; P.guling = 0; Suara.naik(); getar(25); if (this.sambung) { this.sambung = false; return; } Slide.selesai(); this.jarak = 0; this.bunyi = 0; [this.nama, this.gaya] = pick(GRIND.filter(g => g[0] !== this.nama)); this.sisi = pick([-1, 1]); catat('lompat'); },
+  mulai() { this.fase = 'gesek'; P.guling = 0; Suara.naik(); getar(25); if (this.sambung) { this.sambung = false; return; } Slide.selesai(); this.jarak = 0; this.bunyi = 0; [this.nama, this.gaya] = pick(GRIND.filter(g => g[0] !== this.nama)); this.sisi = pick([-1, 1]); Suara.sebut(this.nama); catat('lompat'); },
   selesai() { const j = this.jarak; this.batal(); if (j >= 1.5) Trik.beri(j * this.NILAI, this.nama + ' ' + Math.round(j) + ' m!'); else if (j > 0) this.sisa = T + .7; },
   tepi(o) { return o.J.rel ? 0 : o.type === 'kotak' ? .72 : o.type === 'panggung' ? 1.02 : o.type === 'pikap' ? .5 : o.type === 'mobil' || o.type === 'mpv' ? .66 : o.w / 2 * .88; }, // jarak tengah atap ke tepinya
   tick(dt) { // dipanggil setelah posisi jagoan dihitung
@@ -322,7 +322,7 @@ const Slide = {
   on: null, t: 0, jarak: 0, jeda: 0, buf: 0, landai: false, bunyi: 0, LAMA: .95, JEDA: .6, NILAI: 2.5,
   batal() { this.on = null; this.buf = 0; },
   tekan() { if (mode !== 'lari' || this.on || DY.layangan > 0 || Grind.fase === 'gesek') return; if (!P.dasar || this.landai || P.guling > 0) { this.buf = .4; return; } this.mulai(); },
-  mulai() { this.buf = 0; if (this.jeda > 0) return; Grind.batal(); this.on = pick(SLIDE.filter(x => x[0] !== this.nama)); this.nama = this.on[0]; this.t = this.jarak = this.bunyi = 0; Grind.sisi = pick([-1, 1]); getar(15); },
+  mulai() { this.buf = 0; if (this.jeda > 0) return; Grind.batal(); this.on = pick(SLIDE.filter(x => x[0] !== this.nama)); this.nama = this.on[0]; this.t = this.jarak = this.bunyi = 0; Grind.sisi = pick([-1, 1]); Suara.sebut(this.nama); getar(15); },
   selesai() { if (!this.on) return; const n = this.nama, j = this.jarak; this.batal(); this.jeda = this.JEDA; if (j >= 3) Trik.beri(j * this.NILAI, n + ' ' + Math.round(j) + ' m!'); else Grind.sisa = 0; },
   tick(dt) {
     if (this.jeda > 0) this.jeda -= dt; if (this.buf > 0) { this.buf -= dt; if (P.dasar && !this.landai && P.guling <= 0 && !Grind.fase) this.mulai(); } if (!this.on) return;
